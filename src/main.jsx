@@ -1,13 +1,17 @@
 import React, { useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
-import { ArrowDown, ArrowUpRight, Github, Linkedin, Mail, Menu, X, Code2, BriefcaseBusiness, Sparkles, Download, MessageCircle } from 'lucide-react'
+import { ArrowDown, ArrowUpRight, Linkedin, Menu, X, Code2, Sparkles, MessageCircle } from 'lucide-react'
 import './style.css'
 
 const skills = [
-  ['Frontend', 'HTML5', 'CSS3', 'JavaScript', 'React.js', 'Bootstrap', 'Tailwind CSS'],
-  ['Backend', 'PHP', 'Laravel', 'MySQL', 'MVC', 'REST API Integration'],
-  ['CMS & Ecommerce', 'WordPress', 'WooCommerce', 'Shopify', 'BigCommerce'],
-  ['Tools & Cloud', 'Git & GitHub', 'AWS', 'Azure', 'ChatGPT', 'GitHub Copilot', 'Google Gemini', 'Claude AI']
+  ['Frontend', 'React.js', 'JavaScript (ES6+)', 'HTML5', 'CSS3', 'Tailwind CSS', 'Bootstrap', 'jQuery', 'AJAX', 'JSON', 'XML'],
+  ['Backend', 'Core PHP', 'Advanced PHP', 'Laravel', 'CodeIgniter', 'MVC Architecture', 'REST APIs', 'API Integration'],
+  ['CMS & Ecommerce', 'WordPress', 'Custom Themes', 'Plugin Development', 'WooCommerce', 'Shopify', 'Wix', 'Squarespace', 'Webflow'],
+  ['Databases', 'MySQL', 'PostgreSQL', 'MariaDB', 'MongoDB', 'Query Optimization', 'Indexing', 'Stored Procedures'],
+  ['Cloud & Version Control', 'AWS', 'Microsoft Azure', 'Git', 'GitHub', 'GitLab', 'Chrome DevTools'],
+  ['AI & Productivity', 'ChatGPT', 'GitHub Copilot', 'Google Gemini', 'Claude AI', 'Jira', 'Trello', 'Asana'],
+  ['Performance & Security', 'Caching', 'OPcache', 'Redis', 'Memcached', 'Debugging', 'XSS Prevention', 'CSRF Prevention', 'SQL Injection Prevention'],
+  ['Payments & Workflow', 'PayPal', 'Stripe', 'Razorpay', 'Scrum', 'Kanban', 'Agile Workflow']
 ]
 
 const projects = [
@@ -21,17 +25,27 @@ function App() {
   const [typed, setTyped] = useState('')
   const roles = ['Web Developer', 'PHP & Laravel Developer', 'WordPress Specialist', 'React.js Developer']
   useEffect(() => {
-    let role = 0, pos = 0, deleting = false
+    let role = 0
+    let pos = 0
+    let deleting = false
+    let pauseUntil = 0
     const timer = setInterval(() => {
+      if (Date.now() < pauseUntil) return
       const word = roles[role]
       if (!deleting) {
-        pos++
+        pos += 1
         setTyped(word.slice(0, pos))
-        if (pos === word.length) setTimeout(() => { deleting = true }, 1050)
+        if (pos >= word.length) {
+          deleting = true
+          pauseUntil = Date.now() + 1050
+        }
       } else {
-        pos--
+        pos -= 1
         setTyped(word.slice(0, pos))
-        if (pos === 0) { deleting = false; role = (role + 1) % roles.length }
+        if (pos <= 0) {
+          deleting = false
+          role = (role + 1) % roles.length
+        }
       }
     }, 85)
     return () => clearInterval(timer)
@@ -113,7 +127,10 @@ function App() {
           <div className="section-kicker">04 / CONTACT</div>
           <h2>Have a project<br/>in <span>mind?</span></h2>
           <p>I'm open to discussing web development opportunities, collaborations and interesting projects.</p>
-          <a className="button primary" href="mailto:YOUR_EMAIL@example.com">Say hello <Mail size={17}/></a>
+          <div className="contact-actions">
+            <a className="button primary" href="https://wa.me/917983638501" target="_blank" rel="noreferrer">Chat on WhatsApp <MessageCircle size={17}/></a>
+            <a className="button secondary" href="https://www.linkedin.com/in/adnan-khan-b42ab8178/" target="_blank" rel="noreferrer">Connect on LinkedIn <Linkedin size={17}/></a>
+          </div>
           <div className="contact-foot"><span>ADNAN KHAN · WEB DEVELOPER</span><span>LET'S BUILD SOMETHING GREAT</span></div>
         </div>
       </section>

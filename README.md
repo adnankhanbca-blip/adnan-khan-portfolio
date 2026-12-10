@@ -10,8 +10,8 @@ A responsive animated React + Vite portfolio.
 
 ## Before publishing
 Open `src/main.jsx` and replace:
-- `YOUR_EMAIL@example.com` with your real email.
-- Add your LinkedIn and GitHub profile links if you want them displayed.
+- Add your professional email address if you want an email contact option.
+- Update the WhatsApp and LinkedIn links in `src/main.jsx` if either profile/contact number changes.
 - Replace the sample capability showcase cards with your actual project names, screenshots and live links.
 - Add your resume PDF to `public/` and add a resume download link if desired.
 
@@ -27,4 +27,7 @@ Open `src/main.jsx` and replace:
 Your public website URL will be:
 `https://YOUR_GITHUB_USERNAME.github.io/adnan-khan-portfolio/`
 
-Note: The email button is a placeholder until you replace the email address. Project cards are capability examples, not claims about specific completed client projects.
+Note: Project cards are capability examples, not claims about specific completed client projects. Replace them with real project names, screenshots and live links before presenting them as client work.
+
+## Automatic GitHub Pages deployment
+This project includes `.github/workflows/deploy.yml`. Upload that folder to the repository, then open Settings → Pages and change **Build and deployment → Source** to **GitHub Actions**. Push/commit to `main`; the Actions workflow builds the Vite app and deploys the `dist` folder. Wait for the workflow to finish successfully.
